@@ -1,15 +1,53 @@
-# Nettoyage et qualité
+# Nettoyer et contrôler les données
 
-<div class="dpe dpe-chapter">
-<button type="button" class="dpe-project" aria-pressed="false">Mode projection</button>
-<article class="chapter" id="qualite" data-search="Nettoyage et qualité Data quality Corriger les erreurs identifiées sans détruire les informations utiles." style="--accent:#76baff"><header class="chapter-head"><div class="eyebrow">05 / Data quality</div><h2>Nettoyage et qualité</h2><p>Corriger les erreurs identifiées sans détruire les informations utiles.</p></header><div class="chapter-body"><p>La qualité des données comprend la complétude, la validité, l’unicité, la cohérence, l’exactitude et la fraîcheur. Définissez des règles métier avant de supprimer ou remplacer des valeurs.</p><h3>Comparer les données avant et après</h3><div class="lab" id="quality-lab"><div class="lab-top"><span>LAB 01 · NETTOYAGE</span><strong>Inspecter les anomalies</strong></div><p>Activez les traitements pour observer leur effet. Données fictives ; la valeur manquante reste inconnue.</p><div class="lab-controls"><label><input type="checkbox" id="qdup"> Supprimer le doublon exact</label><label><input type="checkbox" id="qinvalid"> Isoler la valeur négative</label><label><input type="checkbox" id="qnorm"> Uniformiser les villes</label></div><div class="metrics" id="qmetrics"></div><div class="table-scroll"><table><thead><tr><th>ID</th><th>Ville</th><th>Montant (€)</th><th>Contrôle</th></tr></thead><tbody id="qrows"></tbody></table></div><p class="muted" id="qmessage" aria-live="polite"></p></div><div class="table-scroll"><table><thead><tr><th>Problème</th><th>Traitement possible</th></tr></thead><tbody><tr><td>Valeur manquante</td><td>Conserver, imputer ou exclure selon la cause et l’usage.</td></tr><tr><td>Doublon</td><td>Identifier la clé et distinguer doublon réel / événement répété.</td></tr><tr><td>Valeur aberrante</td><td>Vérifier la règle métier ; isoler si invalide.</td></tr><tr><td>Formats incohérents</td><td>Uniformiser les dates, unités, libellés.</td></tr></tbody></table></div><div class="codebox"><div class="codehead"><span>PYTHON · Contrôles de qualité</span><button class="copy-code" type="button">Copier</button></div><pre><code>import pandas as pd
-# Exemple indépendant : mesures fictives avec une valeur manquante.
-df = pd.DataFrame({&quot;id&quot;: [1, 2, 2, 3], &quot;mesure&quot;: [10, 15, 15, None]})
-print(&quot;Doublons exacts :&quot;, df.duplicated().sum())
-print(&quot;Valeurs manquantes :&quot;, df[&quot;mesure&quot;].isna().sum())
-# Supprimer seulement les lignes strictement identiques.
-propre = df.drop_duplicates()
-print(&quot;Lignes conservées :&quot;, len(propre))</code></pre><div class="console"><div class="consolehead"><span class="dot"></span> SORTIE EXÉCUTÉE · DONNÉES FICTIVES</div><pre>Doublons exacts : 1
-Valeurs manquantes : 1
-Lignes conservées : 3</pre></div></div><p>La valeur manquante est conservée. Le choix d’une imputation exige une justification et, en ML, doit être appris uniquement sur les données d’entraînement.</p><aside class="call warn"><strong>Erreur fréquente</strong><p>Supprimer systématiquement toutes les valeurs extrêmes ou remplacer toutes les valeurs manquantes par zéro.</p></aside><h3>Questions à poser au groupe</h3><div class="questions"><div><span>↳</span>Quelles règles définissent une donnée valide ?</div><div><span>↳</span>Combien de lignes sont concernées avant et après traitement ?</div><div><span>↳</span>Comment traitez-vous les valeurs manquantes ?</div><div><span>↳</span>Le nettoyage est-il reproductible ?</div></div><aside class="call deliver"><strong>Livrable attendu</strong><p>Un rapport qualité et un script de nettoyage documenté avec comptages avant/après.</p></aside></div></article>
+<div class="dpe">
+<article class="chapter" id="qualite" style="--accent:#76baff"><header class="chapter-head"><div class="eyebrow">CYCLE DATA · 05</div><h2>Nettoyer et contrôler les données</h2><p>Une anomalie n'est pas toujours une erreur. Inspecter, justifier, traiter, vérifier.</p></header></article>
+
 </div>
+
+## 1. Les quatre familles de problèmes
+
+<div class="dpe"><div class="quality-grid"><a href="../manquantes/"><b>01 · Valeurs manquantes</b><span>NaN, absence, moyenne, médiane, mode</span></a><a href="../doublons/"><b>02 · Doublons</b><span>Identifiants, grain, conflits</span></a><a href="../aberrantes/"><b>03 · Valeurs aberrantes</b><span>IQR, boxplot, règles métier</span></a><a href="../formats/"><b>04 · Formats incohérents</b><span>Types, unités, dates, catégories</span></a></div></div>
+
+Ne nettoyez jamais à l'aveugle. Une valeur négative peut être une erreur pour une distance, mais valide pour un remboursement ou une température. Une absence peut être informative.
+
+## 2. Laboratoire de diagnostic global
+
+<div class="dpe"><div class="lab" id="quality-lab"><div class="lab-top"><span>LAB 01 · NETTOYAGE</span><strong>Inspecter les anomalies</strong></div><p>Activez les traitements pour observer leur effet. Données fictives ; la valeur manquante reste inconnue.</p><div class="lab-controls"><label><input type="checkbox" id="qdup"> Supprimer le doublon exact</label><label><input type="checkbox" id="qinvalid"> Isoler la valeur négative</label><label><input type="checkbox" id="qnorm"> Uniformiser les villes</label></div><div class="metrics" id="qmetrics"></div><div class="table-scroll"><table><thead><tr><th>ID</th><th>Ville</th><th>Montant (€)</th><th>Contrôle</th></tr></thead><tbody id="qrows"></tbody></table></div><p id="qmessage" aria-live="polite"></p></div></div>
+
+Le laboratoire illustre trois opérations indépendantes : dédupliquer les lignes exactes, isoler les valeurs négatives dans un contexte où elles sont invalides, normaliser les catégories. La valeur manquante reste inconnue.
+
+## 3. Construire un rapport qualité
+
+
+```python
+# DPE_EXEC
+import pandas as pd
+
+# Une ligne correspond à une mesure fictive.
+df = pd.DataFrame({"id": [1, 2, 2, 3], "mesure": [10, 15, 15, None]})
+print("Avant :", len(df))
+print("Doublons exacts :", df.duplicated().sum())
+print("Manquantes :", df["mesure"].isna().sum())
+# On conserve une seule copie des lignes identiques.
+nettoye = df.drop_duplicates()
+print("Après :", len(nettoye))
+print("Manquantes après :", nettoye["mesure"].isna().sum())
+```
+
+<div class="dpe"><div class="codebox"><div class="consolehead">SORTIE ATTENDUE · VÉRIFIÉE PAR CI</div><pre>Avant : 4
+Doublons exacts : 1
+Manquantes : 1
+Après : 3
+Manquantes après : 1</pre></div></div>
+
+
+## 4. Appliquer une démarche reproductible
+
+<div class="dpe"><div class="flow-compare"><div><span>Inspecter</span><i>→</i><span>Définir les règles</span><i>→</i><span>Traiter</span><i>→</i><span>Recontrôler</span></div></div></div>
+
+Conserver les données brutes, les lignes rejetées et la raison de chaque correction. En ML, séparer entraînement et test avant d'apprendre une imputation ou un seuil statistique. La qualité est une boucle : l'EDA est à nouveau utile après correction.
+
+!!! success "Livrable"
+    Rapport avant/après, script de nettoyage et journal des décisions.
+

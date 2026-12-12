@@ -6,13 +6,25 @@ docs_dir: docs
 site_dir: site
 nav:
   - Accueil: index.md
+  - Cycle du projet: cycle/index.md
   - Data Foundations:
       - "Cadrage métier": fondations/cadrage.md
       - "Collecte et provenance": fondations/collecte.md
       - "Stockage et architecture": fondations/architecture.md
       - "Exploration des données": fondations/eda.md
-      - "Nettoyage et qualité": fondations/qualite.md
+      - "Nettoyage et qualité":
+          - Vue d'ensemble: fondations/qualite.md
+          - Valeurs manquantes: fondations/manquantes.md
+          - Doublons: fondations/doublons.md
+          - Valeurs aberrantes: fondations/aberrantes.md
+          - Formats et types: fondations/formats.md
       - "Transformation et intégration": fondations/transformation.md
+  - Fondements mathématiques:
+      - Vue d'ensemble: maths/index.md
+      - Moyenne, médiane et mode: maths/centre.md
+      - Dispersion et quartiles: maths/dispersion.md
+      - Corrélation: maths/correlation.md
+      - Probabilités: maths/probabilites.md
   - Analytics & BI:
       - "Analyse statistique et métier": analytics/analyse.md
       - "Visualisation et dashboards": analytics/bi.md

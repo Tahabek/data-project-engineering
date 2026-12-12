@@ -1,19 +1,57 @@
-# Collecte et provenance
+# Collecter et comprendre les sources
 
-<div class="dpe dpe-chapter">
-<button type="button" class="dpe-project" aria-pressed="false">Mode projection</button>
-<article class="chapter" id="collecte" data-search="Collecte et provenance Data acquisition Identifier les données nécessaires et vérifier leur origine." style="--accent:#76baff"><header class="chapter-head"><div class="eyebrow">02 / Data acquisition</div><h2>Collecte et provenance</h2><p>Identifier les données nécessaires et vérifier leur origine.</p></header><div class="chapter-body"><p>Une donnée est exploitable si son contenu, sa provenance, son unité et son mode de collecte sont connus. Les sources peuvent être des fichiers CSV, des API, des bases SQL, des données ouvertes ou des systèmes internes autorisés.</p><figure class="visual"><svg viewBox="0 0 760 180" role="img" aria-label="Chaîne d’acquisition" xmlns="http://www.w3.org/2000/svg"><title>Chaîne d’acquisition</title><text x="25" y="34" font-size="18" fill="#eaf4ff" text-anchor="start" font-weight="700">Chaîne d’acquisition</text><rect x="25.0" y="65" width="159.5" height="82" rx="12" fill="#76baff" fill-opacity=".09" stroke="#76baff"/><text x="104.75" y="96" font-size="16" fill="#76baff" text-anchor="middle" font-weight="700">Sources</text><text x="104.75" y="119" font-size="12" fill="#dce8f8" text-anchor="middle" font-weight="500">CSV / API / SQL</text><path d="M188.5 106 L204.5 106" stroke="#87a0be" stroke-width="2" fill="none"/><circle cx="204.5" cy="106" r="3" fill="#87a0be"/><rect x="208.5" y="65" width="159.5" height="82" rx="12" fill="#6ee7d2" fill-opacity=".09" stroke="#6ee7d2"/><text x="288.25" y="96" font-size="16" fill="#6ee7d2" text-anchor="middle" font-weight="700">Ingestion</text><text x="288.25" y="119" font-size="12" fill="#dce8f8" text-anchor="middle" font-weight="500">Lecture contrôlée</text><path d="M372.0 106 L388.0 106" stroke="#87a0be" stroke-width="2" fill="none"/><circle cx="388.0" cy="106" r="3" fill="#87a0be"/><rect x="392.0" y="65" width="159.5" height="82" rx="12" fill="#c0a5ff" fill-opacity=".09" stroke="#c0a5ff"/><text x="471.75" y="96" font-size="16" fill="#c0a5ff" text-anchor="middle" font-weight="700">Zone brute</text><text x="471.75" y="119" font-size="12" fill="#dce8f8" text-anchor="middle" font-weight="500">Copie horodatée</text><path d="M555.5 106 L571.5 106" stroke="#87a0be" stroke-width="2" fill="none"/><circle cx="571.5" cy="106" r="3" fill="#87a0be"/><rect x="575.5" y="65" width="159.5" height="82" rx="12" fill="#f5c27b" fill-opacity=".09" stroke="#f5c27b"/><text x="655.25" y="96" font-size="16" fill="#f5c27b" text-anchor="middle" font-weight="700">Catalogue</text><text x="655.25" y="119" font-size="12" fill="#dce8f8" text-anchor="middle" font-weight="500">Origine et schéma</text></svg><figcaption>Conserver une copie brute autorisée et documenter les transformations.</figcaption></figure><div class="table-scroll"><table><thead><tr><th>Source</th><th>Contrôles essentiels</th></tr></thead><tbody><tr><td>CSV / Excel</td><td>Encodage, séparateur, colonnes, types, dates.</td></tr><tr><td>API</td><td>Pagination, quotas, authentification, codes d’erreur.</td></tr><tr><td>SQL</td><td>Droits de lecture, clé primaire, jointures, période.</td></tr><tr><td>Open Data</td><td>Licence, fraîcheur, couverture, documentation.</td></tr></tbody></table></div><h3>Lire un petit fichier en Python</h3><div class="codebox"><div class="codehead"><span>PYTHON · Inspection CSV</span><button class="copy-code" type="button">Copier</button></div><pre><code>from io import StringIO
-import pandas as pd
-# Exemple autonome : simuler le contenu d&#x27;un fichier CSV.
-texte = &quot;id,ville,valeur\n1,Rennes,12\n2,Laval,8\n3,Rennes,15&quot;
-# Charger le CSV dans un tableau (DataFrame).
-df = pd.read_csv(StringIO(texte))
-print(&quot;Dimensions :&quot;, df.shape)
-print(&quot;Colonnes :&quot;, list(df.columns))
-print(df.to_string(index=False))</code></pre><div class="console"><div class="consolehead"><span class="dot"></span> SORTIE EXÉCUTÉE · DONNÉES FICTIVES</div><pre>Dimensions : (3, 3)
-Colonnes : [&#x27;id&#x27;, &#x27;ville&#x27;, &#x27;valeur&#x27;]
- id  ville  valeur
-  1 Rennes      12
-  2  Laval       8
-  3 Rennes      15</pre></div></div><p><code>read_csv</code> lit les données ; <code>shape</code> donne le nombre de lignes et colonnes. La lecture ne prouve pas encore la qualité des données.</p><p class="source">Pour approfondir : <a href="https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html" target="_blank" rel="noopener noreferrer">Documentation pandas — lecture CSV ↗</a></p><aside class="call warn"><strong>Erreur fréquente</strong><p>Utiliser un dataset parce qu’il est disponible, même s’il ne permet pas de répondre à la question.</p></aside><h3>Questions à poser au groupe</h3><div class="questions"><div><span>↳</span>D’où viennent les données ?</div><div><span>↳</span>Avez-vous le droit de les utiliser ?</div><div><span>↳</span>Quelle est leur fréquence de mise à jour ?</div><div><span>↳</span>La population et la période correspondent-elles au besoin ?</div></div><aside class="call deliver"><strong>Livrable attendu</strong><p>Un inventaire des sources avec licence, schéma, fréquence, volume, limites et méthode de collecte.</p></aside></div></article>
+<div class="dpe">
+<article class="chapter" id="collecte" style="--accent:#76baff"><header class="chapter-head"><div class="eyebrow">CYCLE DATA · 02</div><h2>Collecter et comprendre les sources</h2><p>Savoir d'où vient chaque information.</p></header></article>
+<figure class="visual"><svg viewBox="0 0 760 180" role="img" aria-label="Chaîne d’acquisition" xmlns="http://www.w3.org/2000/svg"><title>Chaîne d’acquisition</title><text x="25" y="34" font-size="18" fill="#eaf4ff" text-anchor="start" font-weight="700">Chaîne d’acquisition</text><rect x="25.0" y="65" width="159.5" height="82" rx="12" fill="#76baff" fill-opacity=".09" stroke="#76baff"/><text x="104.75" y="96" font-size="16" fill="#76baff" text-anchor="middle" font-weight="700">Sources</text><text x="104.75" y="119" font-size="12" fill="#dce8f8" text-anchor="middle" font-weight="500">CSV / API / SQL</text><path d="M188.5 106 L204.5 106" stroke="#87a0be" stroke-width="2" fill="none"/><circle cx="204.5" cy="106" r="3" fill="#87a0be"/><rect x="208.5" y="65" width="159.5" height="82" rx="12" fill="#6ee7d2" fill-opacity=".09" stroke="#6ee7d2"/><text x="288.25" y="96" font-size="16" fill="#6ee7d2" text-anchor="middle" font-weight="700">Ingestion</text><text x="288.25" y="119" font-size="12" fill="#dce8f8" text-anchor="middle" font-weight="500">Lecture contrôlée</text><path d="M372.0 106 L388.0 106" stroke="#87a0be" stroke-width="2" fill="none"/><circle cx="388.0" cy="106" r="3" fill="#87a0be"/><rect x="392.0" y="65" width="159.5" height="82" rx="12" fill="#c0a5ff" fill-opacity=".09" stroke="#c0a5ff"/><text x="471.75" y="96" font-size="16" fill="#c0a5ff" text-anchor="middle" font-weight="700">Zone brute</text><text x="471.75" y="119" font-size="12" fill="#dce8f8" text-anchor="middle" font-weight="500">Copie horodatée</text><path d="M555.5 106 L571.5 106" stroke="#87a0be" stroke-width="2" fill="none"/><circle cx="571.5" cy="106" r="3" fill="#87a0be"/><rect x="575.5" y="65" width="159.5" height="82" rx="12" fill="#f5c27b" fill-opacity=".09" stroke="#f5c27b"/><text x="655.25" y="96" font-size="16" fill="#f5c27b" text-anchor="middle" font-weight="700">Catalogue</text><text x="655.25" y="119" font-size="12" fill="#dce8f8" text-anchor="middle" font-weight="500">Origine et schéma</text></svg><figcaption>Conserver une copie brute autorisée et documenter les transformations.</figcaption></figure>
 </div>
+
+## 1. Identifier la source
+
+Une source peut être un fichier, une API, une base SQL ou un flux d'événements. Avant de l'utiliser, comprendre le **grain** : une ligne correspond-elle à un client, un événement, un jour ou une transaction ?
+
+| Source | À vérifier | Risque courant |
+|---|---|---|
+| CSV / Excel | séparateur, encodage, colonnes, unités | dates ou nombres lus comme texte |
+| API REST | pagination, erreurs, quotas, licence | ne récupérer que la première page |
+| SQL | clés, cardinalités, droits de lecture | multiplier les lignes avec une jointure |
+| Open Data | documentation, licence, couverture | comparer des périodes incompatibles |
+
+## 2. Examiner un fichier
+
+
+```python
+# DPE_EXEC
+from io import StringIO
+import pandas as pd
+
+# Un petit fichier fictif indépendant.
+source = StringIO("id,ville,mesure\n1,Laval,12\n2,Rennes,8\n3,Laval,15")
+df = pd.read_csv(source)
+# Vérifier le nombre de lignes, de colonnes et les types.
+print("Dimensions :", df.shape)
+print("Identifiants uniques :", df["id"].nunique())
+print("Villes :", df["ville"].nunique())
+```
+
+<div class="dpe"><div class="codebox"><div class="consolehead">SORTIE ATTENDUE · VÉRIFIÉE PAR CI</div><pre>Dimensions : (3, 3)
+Identifiants uniques : 3
+Villes : 2</pre></div></div>
+
+
+## 3. Construire le dictionnaire des données
+
+| Champ | Type | Sens | Règle |
+|---|---|---|---|
+| id | entier | identifiant de mesure | unique, non nul |
+| ville | catégorie | lieu de la mesure | nomenclature validée |
+| mesure | numérique | grandeur observée | unité et domaine documentés |
+
+Documenter aussi la date d'extraction, la version de la source, les champs sensibles et les restrictions de réutilisation. Conserver une copie brute autorisée, sans la modifier à la main.
+
+## 4. Contrôler la représentativité
+
+Une source volumineuse n'est pas forcément représentative : si un capteur ne fonctionne que le jour, l'échantillon ne décrit pas la nuit. Vérifiez la couverture temporelle et géographique, le taux de collecte et les catégories absentes.
+
+!!! success "Livrable"
+    Catalogue de sources, dictionnaire des variables, échantillon brut autorisé et script d'acquisition reproductible.
+
