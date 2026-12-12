@@ -28,3 +28,13 @@ assert 'Data Project Engineering' in home
 for path in paths[:11]:
     assert path + '/' in home, path
 print('15 chapitres, accueil, 7 laboratoires et suivi : vérifiés')
+
+for path, ids in {'maths/centre':['centre-slider','centre-chart'],'maths/dispersion':['iqr-slider','iqr-chart'],'maths/probabilites':['bayes-slider'],'fondations/manquantes':['impute-method','impute-chart'],'fondations/doublons':['duplicate-method','duplicate-rows'],'intelligence/prompt':['pr-build','pr-output']}.items():
+    p = Path('site') / path / 'index.html'
+    assert p.exists(), p
+    parser = Page()
+    parser.feed(p.read_text(encoding='utf-8'))
+    assert set(ids) <= parser.ids, (path, ids)
+for path in ['maths','maths/correlation','cycle','fondations/aberrantes','fondations/formats']:
+    assert (Path('site')/path/'index.html').exists(), path
+print('Rappels mathématiques, cycle, nettoyage détaillé et prompt engineering présents.')

@@ -1,44 +1,47 @@
-# Détecter et traiter les doublons
+# Doublons et clés métier
 
-<div class="dpe">
-<article class="chapter" id="doublons" style="--accent:#76baff"><header class="chapter-head"><div class="eyebrow">CYCLE DATA · 05.2</div><h2>Détecter et traiter les doublons</h2><p>Un doublon exact et un conflit d'identifiant ne se traitent pas pareil.</p></header></article>
+## 1. Deux notions différentes
 
-</div>
+Un doublon exact répète toutes les colonnes. Un doublon métier répète une clé qui devrait être unique. Deux achats identiques d'un client peuvent en revanche être deux événements légitimes.
 
-## 1. Définir ce qu'est une ligne
+| ID transaction | Client | Montant | Statut |
+|---|---|---:|---|
+| T01 | C01 | 20 | valide |
+| T02 | C01 | 20 | autre achat valide |
+| T02 | C01 | 20 | doublon exact |
+| T03 | C02 | 40 | conflit à investiguer |
+| T03 | C02 | 45 | conflit à investiguer |
 
-Si une ligne représente une commande, deux achats d'un même client ne sont pas des doublons. Si une ligne représente un client unique, le même identifiant deux fois doit être étudié.
+<div class="dpe"><div class="lab"><div class="lab-top"><span>LAB · UNICITÉ</span><strong>Quel est le bon grain ?</strong></div><label for="duplicate-method">Traitement</label> <select id="duplicate-method"><option value="raw">Brut</option><option value="exact">Retirer les doublons exacts</option><option value="key">Isoler les clés conflictuelles après déduplication</option></select><div id="duplicate-metrics" class="metrics"></div><div class="table-scroll"><table><thead><tr><th>Transaction</th><th>Client</th><th>Montant</th><th>Diagnostic</th></tr></thead><tbody id="duplicate-rows"></tbody></table></div><p id="duplicate-comment" aria-live="polite"></p></div></div>
 
-<div class="dpe"><div class="table-scroll"><table><thead><tr><th>id</th><th>client</th><th>montant</th><th>diagnostic</th></tr></thead><tbody><tr><td>101</td><td>A</td><td>20</td><td>Original</td></tr><tr class="badrow"><td>101</td><td>A</td><td>20</td><td>Copie exacte</td></tr><tr><td>102</td><td>A</td><td>35</td><td>Autre commande légitime</td></tr><tr class="checkrow"><td>103</td><td>B</td><td>50</td><td>Conflit à examiner</td></tr><tr class="checkrow"><td>103</td><td>B</td><td>55</td><td>Conflit à examiner</td></tr></tbody></table></div></div>
-
-## 2. Observer avant/après
-
-<div class="dpe"><div class="lab" id="duplicate-lab"><div class="lab-top"><span>EXPÉRIENCE INTERACTIVE</span><strong>Dédupliquer sans perdre d'information</strong></div><p>Comparez la suppression exacte et une suppression aveugle sur l'identifiant.</p><label>Traitement <select id="duplicate-method"><option value="none">Aucun</option><option value="exact">Doublons exacts</option><option value="key">Garder le premier ID (démonstration risquée)</option></select></label><div id="duplicate-metrics" class="metrics"></div><div class="table-scroll"><table><thead><tr><th>ID</th><th>Client</th><th>Montant</th><th>Statut</th></tr></thead><tbody id="duplicate-rows"></tbody></table></div><p id="duplicate-message" aria-live="polite"></p></div></div>
-
-## 3. Détection avec Pandas
-
+## 2. Python
 
 ```python
-# DPE_EXEC
 import pandas as pd
-df = pd.DataFrame({"id": [101,101,102,103,103], "client": ["A","A","A","B","B"], "montant": [20,20,35,50,55]})
-print("Doublons exacts :", df.duplicated().sum())
-clean = df.drop_duplicates()
-# Marquer tous les enregistrements dont la clé est répétée.
-conflits = clean[clean.duplicated(subset=["id"], keep=False)]
-print("Lignes après déduplication exacte :", len(clean))
-print("IDs en conflit :", sorted(conflits["id"].unique().tolist()))
+df = pd.DataFrame({
+    "transaction": ["T01","T02","T02","T03","T03"],
+    "client": ["C01","C01","C01","C02","C02"],
+    "montant": [20,20,20,40,45]})
+# Enlever les copies strictes, puis isoler les conflits
+exact = df.drop_duplicates()
+conflits = exact[exact.duplicated("transaction", keep=False)]
+valide = exact[~exact["transaction"].isin(conflits["transaction"])]
+print(len(df), len(exact), len(conflits), len(valide))
 ```
 
-<div class="dpe"><div class="codebox"><div class="consolehead">SORTIE ATTENDUE · VÉRIFIÉE PAR CI</div><pre>Doublons exacts : 1
-Lignes après déduplication exacte : 4
-IDs en conflit : [103]</pre></div></div>
+Résultat attendu : 5, 4, 2, 2. Le conflit n'est pas résolu : il est isolé en attendant la source de vérité.
 
+## 3. SQL
 
-## 4. Résoudre les conflits
+```sql
+SELECT transaction_id, COUNT(*) AS n
+FROM transactions
+GROUP BY transaction_id
+HAVING COUNT(*) > 1;
+```
 
-Pour un même identifiant avec deux valeurs, examiner la source, la date de mise à jour et la règle métier. Si la règle dit explicitement de conserver l'état le plus récent, trier par horodatage puis sélectionner le dernier. Sinon, mettre en quarantaine et demander validation. Ne jamais choisir arbitrairement la première ligne.
+Cette requête détecte les répétitions de clé ; elle ne décide pas quelle ligne est correcte.
 
-!!! success "Contrôle après traitement"
-    Vérifier l'unicité sur la clé prévue, le nombre de lignes écartées et les totaux métier recalculés.
+## 4. Choisir la règle
 
+Vérifier le grain (client, commande, ligne de commande, mesure horodatée), les clés composites et les versions. Utiliser une date de mise à jour seulement si la règle « version la plus récente » est documentée. Ne jamais choisir arbitrairement la première ligne.

@@ -7,7 +7,15 @@ site_dir: site
 nav:
   - Accueil: index.md
   - Cycle du projet: cycle/index.md
-  - Data Foundations:
+  - "01 · Rappels mathématiques":
+      - Vue d'ensemble: maths/index.md
+      - Moyenne, médiane et mode: maths/centre.md
+      - Variance, quartiles et IQR: maths/dispersion.md
+      - Probabilités conditionnelles: maths/probabilites.md
+      - Corrélation et interprétation: maths/correlation.md
+  - "02 · Cycle Data":
+      - Cycle de vie: cycle/index.md
+  - "03 · Data Engineering":
       - "Cadrage métier": fondations/cadrage.md
       - "Collecte et provenance": fondations/collecte.md
       - "Stockage et architecture": fondations/architecture.md
@@ -25,14 +33,15 @@ nav:
       - Dispersion et quartiles: maths/dispersion.md
       - Corrélation: maths/correlation.md
       - Probabilités: maths/probabilites.md
-  - Analytics & BI:
+  - '04 · Analytics & BI':
       - "Analyse statistique et métier": analytics/analyse.md
       - "Visualisation et dashboards": analytics/bi.md
-  - AI & Production:
+  - '05 · IA & Production':
+      - Prompt Engineering: intelligence/prompt.md
       - "Machine Learning": intelligence/ml.md
       - "IA générative et agents": intelligence/genai.md
       - "Déploiement, suivi et documentation": intelligence/production.md
-  - Accompagnement:
+  - '06 · Accompagnement':
       - Fiche de suivi des groupes: suivi/index.md
 theme:
   name: material
@@ -65,7 +74,11 @@ markdown_extensions:
   - md_in_html
   - pymdownx.details
   - pymdownx.superfences
+  - pymdownx.arithmatex:
+      generic: true
 extra_css:
   - assets/stylesheets/data.css
 extra_javascript:
   - assets/javascript/data.js
+  - assets/javascript/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js

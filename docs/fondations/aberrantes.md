@@ -1,61 +1,43 @@
-# Détecter les valeurs aberrantes
+# Valeurs aberrantes et données invalides
 
-<div class="dpe">
-<article class="chapter" id="aberrantes" style="--accent:#76baff"><header class="chapter-head"><div class="eyebrow">CYCLE DATA · 05.3</div><h2>Détecter les valeurs aberrantes</h2><p>Distinguer une valeur rare d'une mesure impossible.</p></header></article>
+## 1. Rare ne signifie pas faux
 
-</div>
+Une commande de 10 000 € peut être exceptionnelle mais réelle. Un âge négatif est incompatible avec la définition de l'âge. Une température de 100 peut être correcte en Fahrenheit mais pas dans certains contextes en Celsius.
 
-## 1. Trois situations différentes
+Distinguer erreur certaine, anomalie statistique et événement métier rare.
 
-Une valeur atypique est éloignée du reste de la distribution. Elle peut être vraie (une commande exceptionnelle), erronée (capteur défaillant) ou simplement incompatible avec une règle métier (âge négatif).
+## 2. Règle IQR
 
-| Type | Exemple | Action |
-|---|---|---|
-| Impossible selon une règle | durée négative | isoler puis corriger si preuve |
-| Extrême mais plausible | dépense exceptionnelle | conserver ou analyser séparément |
-| Erreur de mesure | 180 cm saisis comme 180 m | corriger si unité confirmée |
+Reprendre les [rappels sur Q1, Q3 et IQR](../maths/dispersion.md). Série : 5, 8, 10, 12, 14, 16, 18, 20, 50. Q1=10, Q3=18, IQR=8. Les seuils de Tukey sont -2 et 30.
 
-## 2. Méthode IQR (intervalle interquartile)
+![Boxplot original de Wikimedia Commons](https://commons.wikimedia.org/wiki/Special:FilePath/Example_Boxplot.svg)
 
-Q1 est le quantile à 25 %, Q3 celui à 75 %. L'IQR = Q3 − Q1 représente la dispersion des 50 % centraux. On repère conventionnellement les valeurs inférieures à Q1 − 1,5 × IQR ou supérieures à Q3 + 1,5 × IQR. Ces bornes signalent des candidats à examiner, pas des erreurs certaines.
-
-Pour **10, 12, 14, 16, 18, 20, 22, 50**, avec interpolation linéaire : Q1 = 13,5 ; Q3 = 20,5 ; IQR = 7 ; bornes = 3 et 31. La valeur 50 est signalée.
-
-<div class="dpe"><div class="lab" id="outlier-lab"><div class="lab-top"><span>EXPÉRIENCE INTERACTIVE</span><strong>Manipuler un boxplot</strong></div><p>Déplacez la dernière valeur et ajustez le multiplicateur IQR pour voir quelles observations sont signalées.</p><label>Dernière valeur : <output id="outlier-value">50</output><input type="range" id="outlier-slider" min="22" max="80" value="50"></label><label>Multiplicateur : <output id="outlier-k-value">1.5</output><input type="range" id="outlier-k" min="0.5" max="3" step="0.5" value="1.5"></label><div class="metrics" id="outlier-metrics"></div><div class="dynamic-chart" id="outlier-chart"></div><p id="outlier-result" aria-live="polite"></p></div></div>
-
-<div class="dpe"><figure class="web-figure"><a href="https://commons.wikimedia.org/wiki/File:Beispielboxplot.png" target="_blank" rel="noopener noreferrer"><img src="https://upload.wikimedia.org/wikipedia/commons/2/25/Beispielboxplot.png" alt="Boxplot de référence : deux observations sous la moustache inférieure" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Boxplot de référence : deux observations sous la moustache inférieure · Schlurcher, CC BY 4.0 · <a href="https://creativecommons.org/licenses/by/4.0/">Licence</a> · <a href="https://commons.wikimedia.org/wiki/File:Beispielboxplot.png">Source originale</a> (image non modifiée).</figcaption></figure></div>
-
-## 3. Détection en Python
-
+*StefanPohl, [figure originale CC0](https://commons.wikimedia.org/wiki/File:Example_Boxplot.svg). Exemple indépendant de notre série.*
 
 ```python
-# DPE_EXEC
 import pandas as pd
-s = pd.Series([10, 12, 14, 16, 18, 20, 22, 50])
-q1, q3 = s.quantile([0.25, 0.75])
-iqr = q3 - q1
-bas, haut = q1 - 1.5 * iqr, q3 + 1.5 * iqr
-suspectes = s[(s < bas) | (s > haut)]
-print(f"Q1={q1}, Q3={q3}, IQR={iqr}")
-print(f"Bornes : {bas}, {haut}")
-print("Valeurs à vérifier :", suspectes.tolist())
+s = pd.Series([5,8,10,12,14,16,18,20,50])
+q1, q3 = s.quantile([.25,.75])
+iqr = q3-q1
+flags = (s < q1-1.5*iqr) | (s > q3+1.5*iqr)
+print(s[flags].tolist())
 ```
 
-<div class="dpe"><div class="codebox"><div class="consolehead">SORTIE ATTENDUE · VÉRIFIÉE PAR CI</div><pre>Q1=13.5, Q3=20.5, IQR=7.0
-Bornes : 3.0, 31.0
-Valeurs à vérifier : [50]</pre></div></div>
+Résultat attendu : [50]. Le modèle statistique signale une valeur, il ne prouve pas une erreur.
 
+## 3. Quelle méthode ?
 
-## 4. Choisir le traitement
+| Méthode | Utilité | Limites |
+|---|---|---|
+| Bornes métier | Âge, quantité, unités | Nécessite une définition fiable |
+| IQR | Distribution asymétrique ou univariée | Dépend des quartiles, peut signaler des valeurs légitimes |
+| Z-score | Échelle et dispersion assez stables | Moyenne et écart-type sensibles aux extrêmes |
+| Analyse par groupe | Comparer des observations homogènes | Petits groupes instables |
+| Isolation Forest | Plusieurs variables et anomalies complexes | Modèle à valider, pas une preuve d'erreur |
 
-- **Conserver** si la valeur est valide et importante.
-- **Corriger** si la source permet d'établir la valeur correcte.
-- **Isoler** si elle est invalide mais non corrigeable.
-- **Transformer** (logarithme pour des mesures strictement positives, par exemple) si le modèle le justifie.
-- **Écrêter** seulement si la justification et l'effet sont documentés.
+## 4. Après détection
 
-Le z-score, distance à la moyenne en écarts-types, est une autre heuristique. Il est sensible aux extrêmes et peu adapté aux distributions fortement asymétriques. Pour une série temporelle, tenir compte de la saisonnalité.
+Conserver la valeur si réelle ; corriger uniquement depuis une source vérifiée ; isoler si incertaine ; exclure avec raison documentée si invalide. Un plafonnement (winsorisation) peut être testé pour une analyse robuste mais change les données et doit être explicite. Pour le ML, apprendre les seuils sur le train.
 
-!!! warning "À retenir"
-    N'utilisez pas IQR comme une règle de suppression universelle. En ML, les seuils appris sont calculés sur l'entraînement.
-
+!!! question "Diagnostic"
+    Quel effet a la décision sur vos KPI ? Comparez résultats avant/après, effectif et distribution.

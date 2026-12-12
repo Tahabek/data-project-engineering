@@ -51,3 +51,16 @@ Conserver les données brutes, les lignes rejetées et la raison de chaque corre
 !!! success "Livrable"
     Rapport avant/après, script de nettoyage et journal des décisions.
 
+
+## Approfondir les traitements
+
+Ne pas traiter toutes les anomalies de la même façon. Chaque sous-chapitre montre les règles, un exemple indépendant et une méthode reproductible.
+
+<div class="dpe-topic-grid" markdown="1">
+
+- [**Valeurs manquantes**](manquantes.md) — moyenne, médiane, mode, interpolation et imputation.
+- [**Doublons**](doublons.md) — clé métier, grain, conflits.
+- [**Valeurs aberrantes**](aberrantes.md) — IQR, z-score, règles métier.
+- [**Formats et cohérence**](formats.md) — unités, dates, validation.
+
+</div>
