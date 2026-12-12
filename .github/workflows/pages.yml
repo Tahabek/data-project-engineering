@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - run: pip install 'pandas>=2.2,<4'
+      - run: pip install 'pandas>=2.2,<4' 'scikit-learn>=1.4,<2'
       - run: python scripts/check_examples.py
       - run: node --check docs/assets/javascript/data.js
       - run: zensical build --clean --strict

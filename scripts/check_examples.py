@@ -1,5 +1,5 @@
 from pathlib import Path
-import re, subprocess, sys, html
+import re, subprocess, sys, html, ast
 count = 0
 for p in Path("docs").rglob("*.md"):
     s = p.read_text(encoding="utf-8")
@@ -9,3 +9,14 @@ for p in Path("docs").rglob("*.md"):
         count += 1
 assert count >= 9, count
 print(f"{count} exemples Python exécutés et comparés")
+paths = ["maths/centre","maths/dispersion","maths/correlation","fondations/manquantes","fondations/doublons","fondations/aberrantes","fondations/formats"]
+n = 0
+for path in paths:
+    p = Path("docs") / (path+".md")
+    for code in re.findall(r'```python\n(.*?)\n```', p.read_text(encoding="utf-8"), re.S):
+        if code.startswith("# DPE_EXEC"): continue
+        ast.parse(code)
+        subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=30, check=True)
+        n += 1
+assert n >= 9, n
+print(f"{n} nouveaux exemples autonomes exécutés")

@@ -1,5 +1,10 @@
 # Valeurs aberrantes et données invalides
 
+<div class="dpe">
+<article class="chapter" id="aberrantes" style="--accent:#76baff"><header class="chapter-head"><div class="eyebrow">CYCLE DATA · 05.3</div><h2>Détecter les valeurs aberrantes</h2><p>Distinguer une valeur rare d'une mesure impossible.</p></header></article>
+
+</div>
+
 ## 1. Rare ne signifie pas faux
 
 Une commande de 10 000 € peut être exceptionnelle mais réelle. Un âge négatif est incompatible avec la définition de l'âge. Une température de 100 peut être correcte en Fahrenheit mais pas dans certains contextes en Celsius.
@@ -41,3 +46,29 @@ Conserver la valeur si réelle ; corriger uniquement depuis une source vérifié
 
 !!! question "Diagnostic"
     Quel effet a la décision sur vos KPI ? Comparez résultats avant/après, effectif et distribution.
+
+## 5. Manipuler le boxplot
+
+Les quartiles et les moustaches évoluent lorsque la dernière observation change. Les seuils sont tracés en pointillés ; les points au-delà restent des candidats à examiner.
+
+<div class="dpe"><div class="lab" id="outlier-lab"><div class="lab-top"><span>EXPÉRIENCE INTERACTIVE</span><strong>Manipuler un boxplot</strong></div><p>Déplacez la dernière valeur et ajustez le multiplicateur IQR pour voir quelles observations sont signalées.</p><label>Dernière valeur : <output id="outlier-value">50</output><input type="range" id="outlier-slider" min="22" max="80" value="50"></label><label>Multiplicateur : <output id="outlier-k-value">1.5</output><input type="range" id="outlier-k" min="0.5" max="3" step="0.5" value="1.5"></label><div class="metrics" id="outlier-metrics"></div><div class="dynamic-chart" id="outlier-chart"></div><p id="outlier-result" aria-live="polite"></p></div></div>
+
+
+## Exemple(s) supplémentaire(s) avec sortie contrôlée
+
+```python
+# DPE_EXEC
+import pandas as pd
+s = pd.Series([10, 12, 14, 16, 18, 20, 22, 50])
+q1, q3 = s.quantile([0.25, 0.75])
+iqr = q3 - q1
+bas, haut = q1 - 1.5 * iqr, q3 + 1.5 * iqr
+suspectes = s[(s < bas) | (s > haut)]
+print(f"Q1={q1}, Q3={q3}, IQR={iqr}")
+print(f"Bornes : {bas}, {haut}")
+print("Valeurs à vérifier :", suspectes.tolist())
+```
+
+<div class="dpe"><div class="codebox"><div class="consolehead">SORTIE ATTENDUE · VÉRIFIÉE PAR CI</div><pre>Q1=13.5, Q3=20.5, IQR=7.0
+Bornes : 3.0, 31.0
+Valeurs à vérifier : [50]</pre></div></div>

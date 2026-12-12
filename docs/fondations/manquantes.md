@@ -1,5 +1,10 @@
 # Valeurs manquantes
 
+<div class="dpe">
+<article class="chapter" id="manquantes" style="--accent:#76baff"><header class="chapter-head"><div class="eyebrow">CYCLE DATA · 05.1</div><h2>Traiter les valeurs manquantes</h2><p>Comprendre l'absence avant de choisir une imputation.</p></header></article>
+
+</div>
+
 ## 1. Identifier avant de corriger
 
 Une valeur manquante signifie « inconnue » ou « non applicable », pas zéro. Une température non relevée n'est pas une température de 0°C. Identifier la cause : panne de capteur, refus de réponse, absence structurelle, erreur de jointure.
@@ -66,3 +71,44 @@ Résultat attendu : [100., 12.]. Le 100 du test ne participe pas à la médiane 
 ## 5. Livrable
 
 Rapport par colonne : taux d'absence, cause plausible, traitement, nombre de lignes impactées, hypothèses et limites.
+
+## 6. Faire varier la valeur extrême
+
+Dans cet exemple indépendant, la dernière valeur connue est réglable. Comparez les imputations en modifiant la distribution.
+
+<div class="dpe"><div class="lab" id="missing-lab"><div class="lab-top"><span>EXPÉRIENCE INTERACTIVE</span><strong>Comparer les méthodes d'imputation</strong></div><p>Modifiez la valeur extrême puis choisissez un traitement. Le tableau et le graphique se mettent à jour.</p><label>Valeur extrême : <output id="missing-value">48</output><input type="range" id="missing-slider" min="16" max="100" value="48"></label><label>Méthode <select id="missing-method"><option value="keep">Conserver NaN</option><option value="mean">Moyenne</option><option value="median">Médiane</option><option value="drop">Supprimer la ligne</option></select></label><div id="missing-metrics" class="metrics"></div><div id="missing-chart" class="dynamic-chart"></div><p id="missing-result" aria-live="polite"></p></div></div>
+
+
+## Exemple(s) supplémentaire(s) avec sortie contrôlée
+
+```python
+# DPE_EXEC
+import pandas as pd
+df = pd.DataFrame({"age": [20, 22, None, 24, 80], "ville": ["Laval", None, "Laval", "Rennes", "Laval"]})
+print("Âges manquants :", df["age"].isna().sum())
+print(f"Taux d'absence : {100 * df['age'].isna().mean():.0f} %")
+```
+
+<div class="dpe"><div class="codebox"><div class="consolehead">SORTIE ATTENDUE · VÉRIFIÉE PAR CI</div><pre>Âges manquants : 1
+Taux d'absence : 20 %</pre></div></div>
+
+```python
+# DPE_EXEC
+import pandas as pd
+s = pd.Series([10, 12, 14, 16, 48, None])
+# Calculer les statistiques sans les valeurs manquantes.
+print("Moyenne :", s.mean())
+print("Médiane :", s.median())
+# Comparer les imputations sans modifier la série brute.
+print("Avec moyenne :", s.fillna(s.mean()).tolist())
+print("Avec médiane :", s.fillna(s.median()).tolist())
+# Pour une catégorie, prendre le mode si cela est justifié.
+ville = pd.Series(["Laval", "Rennes", None, "Laval"])
+print("Mode :", ville.mode().iloc[0])
+```
+
+<div class="dpe"><div class="codebox"><div class="consolehead">SORTIE ATTENDUE · VÉRIFIÉE PAR CI</div><pre>Moyenne : 20.0
+Médiane : 14.0
+Avec moyenne : [10.0, 12.0, 14.0, 16.0, 48.0, 20.0]
+Avec médiane : [10.0, 12.0, 14.0, 16.0, 48.0, 14.0]
+Mode : Laval</pre></div></div>

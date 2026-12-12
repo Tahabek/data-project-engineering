@@ -1,5 +1,10 @@
 # Doublons et clés métier
 
+<div class="dpe">
+<article class="chapter" id="doublons" style="--accent:#76baff"><header class="chapter-head"><div class="eyebrow">CYCLE DATA · 05.2</div><h2>Détecter et traiter les doublons</h2><p>Un doublon exact et un conflit d'identifiant ne se traitent pas pareil.</p></header></article>
+
+</div>
+
 ## 1. Deux notions différentes
 
 Un doublon exact répète toutes les colonnes. Un doublon métier répète une clé qui devrait être unique. Deux achats identiques d'un client peuvent en revanche être deux événements légitimes.
@@ -45,3 +50,21 @@ Cette requête détecte les répétitions de clé ; elle ne décide pas quelle l
 ## 4. Choisir la règle
 
 Vérifier le grain (client, commande, ligne de commande, mesure horodatée), les clés composites et les versions. Utiliser une date de mise à jour seulement si la règle « version la plus récente » est documentée. Ne jamais choisir arbitrairement la première ligne.
+
+## Exemple(s) supplémentaire(s) avec sortie contrôlée
+
+```python
+# DPE_EXEC
+import pandas as pd
+df = pd.DataFrame({"id": [101,101,102,103,103], "client": ["A","A","A","B","B"], "montant": [20,20,35,50,55]})
+print("Doublons exacts :", df.duplicated().sum())
+clean = df.drop_duplicates()
+# Marquer tous les enregistrements dont la clé est répétée.
+conflits = clean[clean.duplicated(subset=["id"], keep=False)]
+print("Lignes après déduplication exacte :", len(clean))
+print("IDs en conflit :", sorted(conflits["id"].unique().tolist()))
+```
+
+<div class="dpe"><div class="codebox"><div class="consolehead">SORTIE ATTENDUE · VÉRIFIÉE PAR CI</div><pre>Doublons exacts : 1
+Lignes après déduplication exacte : 4
+IDs en conflit : [103]</pre></div></div>

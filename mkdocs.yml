@@ -6,7 +6,6 @@ docs_dir: docs
 site_dir: site
 nav:
   - Accueil: index.md
-  - Cycle du projet: cycle/index.md
   - "01 · Rappels mathématiques":
       - Vue d'ensemble: maths/index.md
       - Moyenne, médiane et mode: maths/centre.md
@@ -27,12 +26,6 @@ nav:
           - Valeurs aberrantes: fondations/aberrantes.md
           - Formats et types: fondations/formats.md
       - "Transformation et intégration": fondations/transformation.md
-  - Fondements mathématiques:
-      - Vue d'ensemble: maths/index.md
-      - Moyenne, médiane et mode: maths/centre.md
-      - Dispersion et quartiles: maths/dispersion.md
-      - Corrélation: maths/correlation.md
-      - Probabilités: maths/probabilites.md
   - '04 · Analytics & BI':
       - "Analyse statistique et métier": analytics/analyse.md
       - "Visualisation et dashboards": analytics/bi.md
