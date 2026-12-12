@@ -1,0 +1,26 @@
+# Corrélation et interprétation
+
+## 1. Pearson et Spearman
+
+Pearson mesure la liaison linéaire entre deux variables quantitatives, entre −1 et +1. Spearman repose sur les rangs et mesure une association monotone, pas nécessairement linéaire. Un coefficient proche de zéro n'exclut pas une relation non linéaire.
+
+## 2. Exemple pratique
+
+La température extérieure et les ventes de glaces peuvent augmenter ensemble. Une association ne prouve pas une causalité : saison, vacances et fréquentation peuvent expliquer les deux variables.
+
+```python
+import pandas as pd
+df = pd.DataFrame({"temperature": [10, 15, 20, 25],
+                   "ventes": [20, 30, 40, 50]})
+# Exemple artificiel d'une liaison parfaitement linéaire
+print(df.corr(method="pearson").round(2))
+```
+
+Dans cet exemple construit, r = 1. Sur des données réelles, commencer par un nuage de points, vérifier les extrêmes, les groupes et la taille de l'échantillon.
+
+## 3. Fréquences, taux, incertitude
+
+Comparer 4 erreurs sur 10 observations à 40 sur 100 donne le même taux (40 %), mais des niveaux d'incertitude différents. Un échantillon plus grand n'élimine pas un biais de sélection.
+
+!!! tip "À retenir"
+    Une corrélation est une piste d'investigation, pas une preuve de cause. Documenter les limites et vérifier les résultats par sous-population.
