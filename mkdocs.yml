@@ -1,0 +1,59 @@
+site_name: Data Project Engineering
+site_url: https://tahabek.github.io/data-project-engineering/
+site_description: From Raw Data to Business Value — accompagnement M1 DATA
+copyright: "© 2026 Taha Bekbachi · Data Project Engineering"
+docs_dir: docs
+site_dir: site
+nav:
+  - Accueil: index.md
+  - Data Foundations:
+      - "Cadrage métier": fondations/cadrage.md
+      - "Collecte et provenance": fondations/collecte.md
+      - "Stockage et architecture": fondations/architecture.md
+      - "Exploration des données": fondations/eda.md
+      - "Nettoyage et qualité": fondations/qualite.md
+      - "Transformation et intégration": fondations/transformation.md
+  - Analytics & BI:
+      - "Analyse statistique et métier": analytics/analyse.md
+      - "Visualisation et dashboards": analytics/bi.md
+  - AI & Production:
+      - "Machine Learning": intelligence/ml.md
+      - "IA générative et agents": intelligence/genai.md
+      - "Déploiement, suivi et documentation": intelligence/production.md
+  - Accompagnement:
+      - Fiche de suivi des groupes: suivi/index.md
+theme:
+  name: material
+  language: fr
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Mode sombre
+    - scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Mode clair
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+extra_css:
+  - assets/stylesheets/data.css
+extra_javascript:
+  - assets/javascript/data.js
