@@ -26,3 +26,7 @@ Les étapes 1–8 constituent un parcours Data classique. L'IA n'est pas nécess
 ## Checkpoint
 
 Pour chaque étape : quelle preuve avez-vous (script, graphique, test, documentation) ? Quel blocage ? Quelle prochaine action mesurable ?
+
+## Références et crédits
+
+Les figures externes sont affichées depuis Wikimedia Commons, avec leur auteur et leur licence. Les simulations utilisent des données fictives indépendantes. Les liens source permettent de consulter les images si leur hébergeur bloque l'affichage.

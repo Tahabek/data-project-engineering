@@ -45,3 +45,9 @@ Organisez votre dépôt en scripts d'ingestion, de contrôle, de transformation 
 !!! success "Livrable"
     Schéma d'architecture, modèle de données et justification des technologies choisies.
 
+
+## Architecture en situation réelle : ELT
+
+<figure class="dpe-webfigure"><a href="https://commons.wikimedia.org/wiki/File:ELT_Diagram.png"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/ELT_Diagram.png" alt="Architecture ELT : les données sont chargées dans l'entrepôt avant transformation" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Architecture ELT : les données sont chargées dans l'entrepôt avant transformation — SudhaNandhini, Wikimedia Commons, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:ELT_Diagram.png">Source et licence</a>. Figure non modifiée.</figcaption></figure>
+
+Dans un ETL, le traitement précède le chargement dans la destination analytique. Dans un ELT, le traitement s'effectue après le chargement. Choisir selon la capacité de calcul, les contraintes de confidentialité et le besoin de conserver le brut. Dans un petit projet, CSV + pandas + SQLite peuvent suffire. Ne pas imposer un entrepôt distribué sans besoin.

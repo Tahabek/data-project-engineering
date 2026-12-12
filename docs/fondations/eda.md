@@ -56,3 +56,9 @@ Comparer les distributions par catégorie, examiner les tendances temporelles et
 !!! success "Livrable"
     Notebook d'EDA avec statistiques, graphiques commentés, hypothèses et liste des problèmes de qualité.
 
+
+## Pourquoi toujours visualiser ?
+
+<figure class="dpe-webfigure"><a href="https://commons.wikimedia.org/wiki/File:Julia-anscombe-plot-1.png"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Julia-anscombe-plot-1.png" alt="Quartet d'Anscombe : quatre nuages aux statistiques descriptives très proches mais aux structures différentes" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Quartet d'Anscombe : quatre nuages aux statistiques descriptives très proches mais aux structures différentes — Cormullion, Wikimedia Commons, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Julia-anscombe-plot-1.png">Source et licence</a>. Figure non modifiée.</figcaption></figure>
+
+La moyenne et la corrélation ne suffisent pas à caractériser une distribution. Dans ces quatre jeux construits, la relation apparente peut être linéaire, courbe ou dominée par une observation. L'EDA permet de détecter ce que les résumés numériques masquent.

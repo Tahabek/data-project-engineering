@@ -24,3 +24,9 @@ Comparer 4 erreurs sur 10 observations à 40 sur 100 donne le même taux (40 %),
 
 !!! tip "À retenir"
     Une corrélation est une piste d'investigation, pas une preuve de cause. Documenter les limites et vérifier les résultats par sous-population.
+
+## Voir ce que la corrélation ne montre pas
+
+<figure class="dpe-webfigure"><a href="https://commons.wikimedia.org/wiki/File:Julia-anscombe-plot-1.png"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Julia-anscombe-plot-1.png" alt="Quartet d'Anscombe : distributions différentes malgré des statistiques similaires" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>Quartet d'Anscombe : distributions différentes malgré des statistiques similaires — Cormullion, Wikimedia Commons, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Julia-anscombe-plot-1.png">Source et licence</a>. Figure non modifiée.</figcaption></figure>
+
+Le calcul est une étape ; le graphique est un contrôle. Avant une régression, inspecter la forme de la relation, les points influents et les groupes.
