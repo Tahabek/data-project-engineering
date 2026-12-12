@@ -30,3 +30,29 @@ Pour chaque étape : quelle preuve avez-vous (script, graphique, test, documenta
 ## Références et crédits
 
 Les figures externes sont affichées depuis Wikimedia Commons, avec leur auteur et leur licence. Les simulations utilisent des données fictives indépendantes. Les liens source permettent de consulter les images si leur hébergeur bloque l'affichage.
+
+## Chaque étape doit produire une preuve
+
+| Étape | Question à résoudre | Livrable concret | Critère de passage |
+|---|---|---|---|
+| Cadrage | Quelle décision améliorer ? | Question métier, KPI, périmètre | Objectif mesurable |
+| Collecte | D'où viennent les données ? | Inventaire des sources | Licence et couverture connues |
+| Stockage | Comment garder une trace fiable ? | Schéma, zone brute | Brut conservé et versionné |
+| EDA | Que contiennent les données ? | Profil statistique, graphiques | Grain et anomalies compris |
+| Nettoyage | Quelles corrections sont justifiées ? | Rapport qualité, règles | Comptages avant/après |
+| Transformation | Comment préparer les usages ? | Pipeline, table cible | Clés, types et tests cohérents |
+| Analyse | Que disent les résultats ? | Indicateurs et hypothèses | Conclusions reliées aux données |
+| BI | Comment aider à décider ? | Dashboard et dictionnaire des KPI | Indicateurs interprétables |
+| IA (facultative) | Quel gain supplémentaire ? | Baseline, modèle ou assistant évalué | Gain et limites documentés |
+| Production | Comment maintenir la solution ? | README, tests, monitoring | Reproduction possible |
+
+!!! warning "Le cycle n'est pas une cascade"
+    Si l'EDA révèle des identifiants absents, retourner au cadrage du grain et à la collecte. Si un dashboard révèle des totaux gonflés, examiner les jointures. Si un modèle se dégrade, vérifier le changement de population ou de schéma.
+
+## Mini-cas indépendants
+
+- Commerce : définir le chiffre d'affaires net, puis décider comment traiter les remboursements.
+- Industrie : distinguer une panne de capteur d'une mesure physique rare.
+- Transport : fixer le seuil de retard et distinguer un trajet annulé d'une durée inconnue.
+
+Ces exemples ne constituent pas un projet fil rouge imposé : chaque groupe applique les mêmes principes à son propre domaine.

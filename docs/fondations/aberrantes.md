@@ -72,3 +72,18 @@ print("Valeurs à vérifier :", suspectes.tolist())
 <div class="dpe"><div class="codebox"><div class="consolehead">SORTIE ATTENDUE · VÉRIFIÉE PAR CI</div><pre>Q1=13.5, Q3=20.5, IQR=7.0
 Bornes : 3.0, 31.0
 Valeurs à vérifier : [50]</pre></div></div>
+
+## 6. Distinguer détection et décision
+
+| Situation | Diagnostic | Action |
+|---|---|---|
+| Âge = −5 | Impossible selon la règle métier | Isoler, vérifier la source |
+| Achat = 10 000 € | Rare mais plausible | Conserver si justifié |
+| Durée = 0 min | Ambiguë | Vérifier le sens et l'unité |
+| Température = 95 | Peut être en Fahrenheit | Contrôler l'unité avant correction |
+| Pic de ventes en décembre | Saisonnalité possible | Comparer avec des périodes comparables |
+
+Ne pas appliquer une règle IQR globale à des groupes naturellement différents (par exemple des produits à prix très différents). Ne pas confondre une anomalie univariée avec une combinaison inhabituelle de valeurs.
+
+??? question "Une observation à 50 est signalée par IQR ; elle correspond à une commande vérifiée. Faut-il la supprimer ?"
+    Non. Elle appartient à la réalité métier. On peut produire en complément une analyse robuste ou une analyse de sensibilité, avec et sans cette observation, en précisant l'objectif.

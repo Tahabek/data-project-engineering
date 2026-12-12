@@ -68,3 +68,21 @@ print("IDs en conflit :", sorted(conflits["id"].unique().tolist()))
 <div class="dpe"><div class="codebox"><div class="consolehead">SORTIE ATTENDUE · VÉRIFIÉE PAR CI</div><pre>Doublons exacts : 1
 Lignes après déduplication exacte : 4
 IDs en conflit : [103]</pre></div></div>
+
+## 5. Le piège des jointures
+
+Une table de commandes contient un identifiant unique par commande. Une table d'articles contient plusieurs lignes par commande. Une jointure 1:N répète le montant total de la commande sur chaque article : le sommer après la jointure peut multiplier artificiellement le chiffre d'affaires.
+
+~~~python
+import pandas as pd
+commandes = pd.DataFrame({"id": [1, 2], "total": [100, 50]})
+articles = pd.DataFrame({"id": [1, 1, 2], "article": ["A", "B", "C"]})
+joint = commandes.merge(articles, on="id", validate="one_to_many")
+assert commandes.total.sum() == 150
+assert joint.total.sum() == 250
+~~~
+
+Le total correct est 150, pas 250. Calculer le KPI au grain commande, ou agréger les articles au grain voulu avant de joindre. Vérifier la cardinalité attendue, les lignes non appariées et les totaux.
+
+??? question "Deux lignes ont même client, même date et même montant, mais des identifiants de transaction différents. Les supprimer ?"
+    Non sans preuve supplémentaire. Il peut s'agir de deux achats légitimes. La clé métier et la provenance déterminent le traitement.

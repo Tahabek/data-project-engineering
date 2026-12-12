@@ -30,7 +30,10 @@ nav:
       - "Analyse statistique et métier": analytics/analyse.md
       - "Visualisation et dashboards": analytics/bi.md
   - '05 · IA & Production':
-      - Prompt Engineering: intelligence/prompt.md
+      - Prompt Engineering:
+          - Fondamentaux et constructeur: intelligence/prompt.md
+          - Techniques et exemples: intelligence/prompt-techniques.md
+          - Atelier appliqué au Data: intelligence/prompt-atelier.md
       - "Machine Learning": intelligence/ml.md
       - "IA générative et agents": intelligence/genai.md
       - "Déploiement, suivi et documentation": intelligence/production.md

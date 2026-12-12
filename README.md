@@ -4,7 +4,7 @@ From Raw Data to Business Value — M1 DATA. Taha Bekbachi, ingénieur IA & Data
 
 Site : https://tahabek.github.io/data-project-engineering/
 
-Plateforme Zensical : 11 chapitres, schémas, exemples indépendants, 3 simulations et suivi des groupes. Aucun projet fil rouge. IA facultative.
+Plateforme Zensical : six blocs pédagogiques, rappels mathématiques, cycle Data, nettoyage détaillé, simulations, prompt engineering et suivi des groupes. Aucun projet fil rouge. IA facultative.
 
 Les fiches sont stockées dans le navigateur, exportables en CSV. Éviter les données personnelles inutiles.
 

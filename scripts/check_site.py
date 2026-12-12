@@ -38,3 +38,7 @@ for path, ids in {'maths/centre':['centre-slider','centre-chart'],'maths/dispers
 for path in ['maths','maths/correlation','cycle','fondations/aberrantes','fondations/formats']:
     assert (Path('site')/path/'index.html').exists(), path
 print('Rappels mathématiques, cycle, nettoyage détaillé et prompt engineering présents.')
+
+for path in ['intelligence/prompt-techniques','intelligence/prompt-atelier']:
+    assert (Path('site')/path/'index.html').exists(), path
+print('Sous-chapitres Prompt Engineering : vérifiés.')

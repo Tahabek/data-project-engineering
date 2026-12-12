@@ -28,3 +28,14 @@ Un numéro de client est un identifiant, pas une mesure numérique. Ne calculez 
 
 !!! tip "Objectif"
     Savoir expliquer chaque indicateur et justifier son utilisation dans son propre projet, sans imposer de dataset commun.
+
+## 3. Parcours conseillé
+
+Pour chaque notion : comprendre la définition, refaire un calcul à la main, manipuler la simulation, exécuter le code, puis répondre aux exercices corrigés. Réutiliser ensuite les mêmes méthodes dans le [cycle Data](../cycle/index.md).
+
+| Notion | Application directe |
+|---|---|
+| Moyenne et médiane | Imputation, KPI, distribution asymétrique |
+| Q1, Q3 et IQR | Boxplot et détection de valeurs atypiques |
+| Probabilités conditionnelles | Comparaison de groupes, fraude, précision et rappel |
+| Corrélation | Exploration, choix des variables, limites de causalité |

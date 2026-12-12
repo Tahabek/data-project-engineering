@@ -112,3 +112,26 @@ Médiane : 14.0
 Avec moyenne : [10.0, 12.0, 14.0, 16.0, 48.0, 20.0]
 Avec médiane : [10.0, 12.0, 14.0, 16.0, 48.0, 14.0]
 Mode : Laval</pre></div></div>
+
+## 7. Pourquoi les données sont-elles absentes ?
+
+| Mécanisme | Exemple | Conséquence |
+|---|---|---|
+| MCAR : absence indépendante des données | Panne aléatoire du dispositif | Une analyse sur cas complets peut rester non biaisée sous cette hypothèse, avec moins de précision |
+| MAR : absence expliquée par des variables observées | Réponse moins fréquente dans une tranche d'âge connue | Envisager une méthode conditionnée par ces variables |
+| MNAR : absence liée à une valeur non observée, même après conditionnement | Les personnes à revenus élevés déclarent moins leur revenu | Analyse de sensibilité et hypothèses explicites |
+| Non applicable | Date de livraison d'une commande annulée | Conserver la distinction sémantique |
+
+Le mécanisme ne peut généralement pas être établi avec certitude à partir du tableau incomplet seul.
+
+## 8. Décider dans un cas réel
+
+1. Mesurer les absences par colonne et par groupe.
+2. Examiner le sens métier, les sentinelles et les jointures.
+3. Étudier la distribution des valeurs connues ([rappels sur la moyenne et la médiane](../maths/centre.md)).
+4. Choisir une règle : conserver, imputer, supprimer ou isoler.
+5. Mesurer l'effet sur les KPI, la dispersion et les sous-populations.
+6. Documenter les hypothèses, garder le brut et prévoir des tests.
+
+??? question "Cas : revenu manquant pour 30 % des clients, surtout dans le segment premium. Remplacer par la médiane globale ?"
+    Pas automatiquement : le taux par segment indique un risque de biais. Examiner la cause et les variables auxiliaires. Comparer plusieurs stratégies, documenter les hypothèses et vérifier les résultats par segment.

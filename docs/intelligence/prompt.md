@@ -87,3 +87,10 @@ Anonymiser les données ; ne jamais transmettre de secrets, données personnelle
 - [OpenAI — Prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering)
 - [OpenAI — Reasoning best practices](https://developers.openai.com/api/docs/guides/reasoning-best-practices)
 - [Anthropic — Prompting best practices](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/prompt-templates-and-variables)
+
+## 8. Aller plus loin
+
+- [Techniques de prompting en pratique](prompt-techniques.md) : exemples complets, choix des méthodes et limites.
+- [Atelier : copilote d'un projet Data](prompt-atelier.md) : prompts prêts à adapter à chaque étape, vérification des réponses et confidentialité.
+
+Le prompt est une spécification testable, pas une formule magique. Un bon prompt ne garantit pas une bonne réponse ; c'est l'évaluation sur des cas représentatifs qui permet de conclure.
