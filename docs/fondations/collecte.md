@@ -55,3 +55,6 @@ Une source volumineuse n'est pas forcément représentative : si un capteur ne f
 !!! success "Livrable"
     Catalogue de sources, dictionnaire des variables, échantillon brut autorisé et script d'acquisition reproductible.
 
+## Approfondir les modes d'ingestion
+
+[Batch, Streaming et CDC](../pipelines/streaming.md) · [ETL, ELT et orchestration](../pipelines/etl.md).

@@ -42,3 +42,10 @@ print('Rappels mathématiques, cycle, nettoyage détaillé et prompt engineering
 for path in ['intelligence/prompt-techniques','intelligence/prompt-atelier']:
     assert (Path('site')/path/'index.html').exists(), path
 print('Sous-chapitres Prompt Engineering : vérifiés.')
+
+for path in ["business/marche","business/concurrence","business/validation","business/canvas","business/pricing","business/gtm","architecture/modeles","architecture/stockage","architecture/dimensionnel","pipelines/etl","pipelines/streaming","bigdata/fondements","bigdata/spark-kafka","risques/gouvernance","risques/cartographie","risques/reglementation","risques/frameworks","risques/checklist","production/ops","glossaire"]:
+    assert (Path('site')/path/'index.html').exists(), path
+parser = Page()
+parser.feed((Path('site')/'glossaire/index.html').read_text(encoding='utf-8'))
+assert {'dpe-glossary-search','dpe-glossary','dpe-glossary-count'} <= parser.ids
+print('Nouveaux chapitres et glossaire : vérifiés.')

@@ -56,3 +56,7 @@ Les figures externes sont affichées depuis Wikimedia Commons, avec leur auteur 
 - Transport : fixer le seuil de retard et distinguer un trajet annulé d'une durée inconnue.
 
 Ces exemples ne constituent pas un projet fil rouge imposé : chaque groupe applique les mêmes principes à son propre domaine.
+
+## Extension : Business, gouvernance et production
+
+Avant la collecte, si le projet est un produit, valider le marché et le modèle économique : [étude de marché](../business/marche.md), [Canvas](../business/canvas.md) et [GTM](../business/gtm.md). Pour un projet interne, valider la décision métier, l'adoption et le bénéfice opérationnel. La [gouvernance](../risques/gouvernance.md), la [sécurité](../risques/frameworks.md) et la [conformité](../risques/reglementation.md) traversent toutes les étapes. En production, surveiller données, performances et coûts : [DataOps, MLOps, LLMOps](../production/ops.md).

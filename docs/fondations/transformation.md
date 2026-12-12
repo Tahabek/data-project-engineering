@@ -51,3 +51,6 @@ Comparer le nombre de lignes, les clés, les totaux, les distributions et les va
 !!! success "Livrable"
     Table analytique documentée, transformations versionnées et contrôles automatiques.
 
+## Approfondir l'intégration
+
+[ETL, ELT et idempotence](../pipelines/etl.md) · [Gouvernance et lineage](../risques/gouvernance.md).

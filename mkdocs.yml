@@ -6,7 +6,7 @@ docs_dir: docs
 site_dir: site
 nav:
   - Accueil: index.md
-  - "01 · Rappels mathématiques":
+  - "01 · Maths":
       - Vue d'ensemble: maths/index.md
       - Moyenne, médiane et mode: maths/centre.md
       - Variance, quartiles et IQR: maths/dispersion.md
@@ -14,39 +14,62 @@ nav:
       - Corrélation et interprétation: maths/correlation.md
   - "02 · Cycle Data":
       - Cycle de vie: cycle/index.md
-  - "03 · Data Engineering":
-      - "Cadrage métier": fondations/cadrage.md
-      - "Collecte et provenance": fondations/collecte.md
-      - "Stockage et architecture": fondations/architecture.md
-      - "Exploration des données": fondations/eda.md
-      - "Nettoyage et qualité":
-          - Vue d'ensemble: fondations/qualite.md
-          - Valeurs manquantes: fondations/manquantes.md
-          - Doublons: fondations/doublons.md
-          - Valeurs aberrantes: fondations/aberrantes.md
-          - Formats et types: fondations/formats.md
-      - "Transformation et intégration": fondations/transformation.md
-  - '04 · Analytics & BI':
-      - "Analyse statistique et métier": analytics/analyse.md
-      - "Visualisation et dashboards": analytics/bi.md
-  - '05 · IA & Production':
+      - Cadrage métier: fondations/cadrage.md
+  - "03 · Marché":
+      - TAM, SAM, SOM: business/marche.md
+      - PESTEL, Porter, SWOT: business/concurrence.md
+      - Customer Discovery, ICP et MVP: business/validation.md
+  - "04 · Business":
+      - Business Model et Lean Canvas: business/canvas.md
+      - Pricing et Unit Economics: business/pricing.md
+      - Go-to-Market et AARRR: business/gtm.md
+  - "05 · Architecture":
+      - Stockage et architecture: fondations/architecture.md
+      - Types, OLTP, OLAP, ACID: architecture/modeles.md
+      - Warehouse, Lake, Lakehouse: architecture/stockage.md
+      - Modélisation dimensionnelle: architecture/dimensionnel.md
+  - "06 · Pipelines":
+      - Collecte et provenance: fondations/collecte.md
+      - ETL, ELT et orchestration: pipelines/etl.md
+      - Batch, Streaming et CDC: pipelines/streaming.md
+  - "07 · Qualité":
+      - Exploration des données: fondations/eda.md
+      - Nettoyage et qualité: fondations/qualite.md
+      - Valeurs manquantes: fondations/manquantes.md
+      - Doublons: fondations/doublons.md
+      - Valeurs aberrantes: fondations/aberrantes.md
+      - Formats et types: fondations/formats.md
+      - Transformation et intégration: fondations/transformation.md
+  - "08 · Big Data":
+      - Fondements et Hadoop: bigdata/fondements.md
+      - Spark et Kafka: bigdata/spark-kafka.md
+  - "09 · Analytics & BI":
+      - Analyse statistique et métier: analytics/analyse.md
+      - Visualisation et dashboards: analytics/bi.md
+  - "10 · IA":
       - Prompt Engineering:
           - Fondamentaux et constructeur: intelligence/prompt.md
           - Techniques et exemples: intelligence/prompt-techniques.md
           - Atelier appliqué au Data: intelligence/prompt-atelier.md
-      - "Machine Learning": intelligence/ml.md
-      - "IA générative et agents": intelligence/genai.md
-      - "Déploiement, suivi et documentation": intelligence/production.md
-  - '06 · Accompagnement':
-      - Fiche de suivi des groupes: suivi/index.md
+      - Machine Learning: intelligence/ml.md
+      - IA générative et agents: intelligence/genai.md
+  - "11 · Risques":
+      - Gouvernance et lineage: risques/gouvernance.md
+      - Cartographie des risques: risques/cartographie.md
+      - RGPD et AI Act: risques/reglementation.md
+      - NIST, ISO et OWASP: risques/frameworks.md
+      - Audit et checklist: risques/checklist.md
+  - "12 · Production":
+      - Déploiement et documentation: intelligence/production.md
+      - DataOps, MLOps, LLMOps: production/ops.md
+  - Glossaire: glossaire/index.md
+  - Accompagnement: suivi/index.md
 theme:
   name: material
   language: fr
   logo: assets/logo.svg
   favicon: assets/logo.svg
   features:
-    - navigation.tabs
-    - navigation.tabs.sticky
     - navigation.sections
     - navigation.footer
     - navigation.top

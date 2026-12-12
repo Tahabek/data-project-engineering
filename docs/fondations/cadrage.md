@@ -55,3 +55,6 @@ print(f"Taux de retard : {taux:.1f} %")
 !!! success "Livrable"
     Une fiche de cadrage avec objectif, utilisateurs, sources, KPI, critères de réussite, contraintes et responsabilités.
 
+## Approfondir la valeur métier
+
+[Étude de marché](../business/marche.md) · [Customer Discovery](../business/validation.md) · [Business Model](../business/canvas.md). Pour un projet interne, adapter les méthodes au bénéfice opérationnel plutôt qu'au revenu.
