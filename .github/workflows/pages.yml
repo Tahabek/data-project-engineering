@@ -1,0 +1,73 @@
+name: Publier Data Project Engineering
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Vérifier le site
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          class Site(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.links = []
+                  self.chapters = 0
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if 'id' in a:
+                      assert a['id'] not in self.ids, f"Duplicate id: {a['id']}"
+                      self.ids.add(a['id'])
+                  if tag == 'a' and a.get('href', '').startswith('#'):
+                      self.links.append(a['href'][1:])
+                  if tag == 'article' and 'chapter' in a.get('class', '').split():
+                      self.chapters += 1
+          s = Site()
+          html = Path('index.html').read_text(encoding='utf-8')
+          s.feed(html)
+          assert html.strip().endswith('</html>')
+          assert s.chapters == 11, s.chapters
+          assert all(x in s.ids for x in s.links if x), set(s.links) - s.ids
+          assert 'suivi' in s.ids
+          print('11 chapitres et navigation vérifiés')
+          PY
+          mkdir -p site
+          cp index.html .nojekyll site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Vérifier la disponibilité de l'archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          for i in $(seq 1 15); do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --paginate --jq ".artifacts[] | select(.name == \"$ARTIFACT_NAME\" and .expired == false) | .id" | wc -l)
+            if [ "$count" -eq 1 ]; then exit 0; fi
+            sleep 4
+          done
+          echo "::error::Archive Pages indisponible"
+          exit 1
+      - uses: actions/deploy-pages@v5
+        id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
